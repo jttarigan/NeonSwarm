@@ -1,0 +1,363 @@
+{
+ "format": "neonswarm-fusion-core-v1",
+ "input": {
+  "shape_nhwc": [
+   1,
+   2528,
+   1168,
+   20
+  ],
+  "dtype": "float16",
+  "channels": [
+   [
+    "f0",
+    3,
+    "rendered frame t-1, RGB 0..1 (as presented)"
+   ],
+   [
+    "f1",
+    3,
+    "rendered frame t+1"
+   ],
+   [
+    "w0",
+    3,
+    "f0 warped to t with -mv0 (backward warp, border clamp)"
+   ],
+   [
+    "w1",
+    3,
+    "f1 warped to t with +mv1"
+   ],
+   [
+    "m0",
+    4,
+    "planes ['born', 'dying', 'particle', 'solid'] of frame t-1, warped like f0"
+   ],
+   [
+    "m1",
+    4,
+    "planes ['born', 'dying', 'particle', 'solid'] of frame t+1, warped like f1"
+   ]
+  ]
+ },
+ "output": {
+  "shape_nhwc": [
+   1,
+   2528,
+   1168,
+   4
+  ],
+  "channels": [
+   "mask_logit (sigmoid \u2192 blend weight of w0)",
+   "residual_r",
+   "residual_g",
+   "residual_b"
+  ]
+ },
+ "note": "SPACE_TO_DEPTH/DEPTH_TO_SPACE here are PyTorch pixel_unshuffle/pixel_shuffle: CRD channel order, s2d channel = c*block*block + dy*block + dx. NNAPI's (and TensorFlow's) ops use DCR order ((dy*block+dx)*C + c), so they must NOT be mapped 1:1 \u2014 the Android runtime does both rearrangements in its shaders and the NNAPI graph is the convolutions only (CONV_2D + ADD).",
+ "layers": [
+  {
+   "op": "SPACE_TO_DEPTH",
+   "block": 4,
+   "order": "CRD",
+   "in": [
+    1,
+    2528,
+    1168,
+    20
+   ],
+   "out": [
+    1,
+    632,
+    292,
+    320
+   ]
+  },
+  {
+   "op": "CONV_2D",
+   "name": "inp",
+   "kernel": [
+    1,
+    1
+   ],
+   "padding": "VALID",
+   "fused_relu": true,
+   "residual_add_input": false,
+   "filter": {
+    "name": "inp.w",
+    "offset": 0,
+    "shape": [
+     32,
+     1,
+     1,
+     320
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "inp.b",
+    "offset": 20480,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "body0",
+   "kernel": [
+    3,
+    3
+   ],
+   "padding": "SAME",
+   "fused_relu": true,
+   "residual_add_input": true,
+   "filter": {
+    "name": "body0.w",
+    "offset": 20544,
+    "shape": [
+     32,
+     3,
+     3,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "body0.b",
+    "offset": 38976,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "body1",
+   "kernel": [
+    3,
+    3
+   ],
+   "padding": "SAME",
+   "fused_relu": true,
+   "residual_add_input": true,
+   "filter": {
+    "name": "body1.w",
+    "offset": 39040,
+    "shape": [
+     32,
+     3,
+     3,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "body1.b",
+    "offset": 57472,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "body2",
+   "kernel": [
+    3,
+    3
+   ],
+   "padding": "SAME",
+   "fused_relu": true,
+   "residual_add_input": true,
+   "filter": {
+    "name": "body2.w",
+    "offset": 57536,
+    "shape": [
+     32,
+     3,
+     3,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "body2.b",
+    "offset": 75968,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "body3",
+   "kernel": [
+    3,
+    3
+   ],
+   "padding": "SAME",
+   "fused_relu": true,
+   "residual_add_input": true,
+   "filter": {
+    "name": "body3.w",
+    "offset": 76032,
+    "shape": [
+     32,
+     3,
+     3,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "body3.b",
+    "offset": 94464,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "body4",
+   "kernel": [
+    3,
+    3
+   ],
+   "padding": "SAME",
+   "fused_relu": true,
+   "residual_add_input": true,
+   "filter": {
+    "name": "body4.w",
+    "offset": 94528,
+    "shape": [
+     32,
+     3,
+     3,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "body4.b",
+    "offset": 112960,
+    "shape": [
+     32
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "CONV_2D",
+   "name": "out",
+   "kernel": [
+    1,
+    1
+   ],
+   "padding": "VALID",
+   "fused_relu": false,
+   "residual_add_input": false,
+   "filter": {
+    "name": "out.w",
+    "offset": 113024,
+    "shape": [
+     64,
+     1,
+     1,
+     32
+    ],
+    "dtype": "float16"
+   },
+   "bias": {
+    "name": "out.b",
+    "offset": 117120,
+    "shape": [
+     64
+    ],
+    "dtype": "float16"
+   }
+  },
+  {
+   "op": "DEPTH_TO_SPACE",
+   "block": 4,
+   "order": "CRD",
+   "out": [
+    1,
+    2528,
+    1168,
+    4
+   ]
+  }
+ ],
+ "weights_file": "fusion_core_1168x2528.bin",
+ "weights_bytes": 117248,
+ "contract": {
+  "version": 1,
+  "use_mv": true,
+  "use_masks": true,
+  "use_aux": false,
+  "use_fwd": false,
+  "fuse_down": 1,
+  "fuse": "fuse_down > 1: the NPU tensors are at (H/fuse_down, W/fuse_down): x = avg_pool2d(full-res input stack, fuse_down) (every channel averaged over the fuse_down\u00b2 pixels, after warping), y upsampled to full resolution with interpolate(bilinear, align_corners=False) before the recombination; the manifest's shapes are the core's",
+  "planes": [
+   "born",
+   "dying",
+   "particle",
+   "solid"
+  ],
+  "groups": [
+   {
+    "name": "f0",
+    "offset": 0,
+    "channels": 3
+   },
+   {
+    "name": "f1",
+    "offset": 3,
+    "channels": 3
+   },
+   {
+    "name": "w0",
+    "offset": 6,
+    "channels": 3
+   },
+   {
+    "name": "w1",
+    "offset": 9,
+    "channels": 3
+   },
+   {
+    "name": "m0",
+    "offset": 12,
+    "channels": 4
+   },
+   {
+    "name": "m1",
+    "offset": 16,
+    "channels": 4
+   }
+  ],
+  "born_window": 1.0,
+  "life_s": 3.0,
+  "tick_s": 0.016666666666666666,
+  "frames": "LDR RGB 0..1 exactly as presented (tonemap 1-exp(-c*exposure), 8-bit quantised), t-1 and t+1 around the generated tick t",
+  "mv": "engine motion vector of the frame in px per 60 Hz tick (+y down): object = velocity*tick - camera delta over the last tick; background (class 0) = the camera delta alone: (-dx, +dy) * px_per_unit",
+  "plane_rules": {
+   "born": "class>0 and age_s < born_window*tick_s",
+   "dying": "class>0 and 0 < remaining_s <= 2*tick_s",
+   "particle": "class == 1",
+   "solid": "class >= 2",
+   "youth": "class>0 ? 1-clamp(age_s/life_s) : 0",
+   "doom": "class>0 and remaining_s >= 0 ? 1-clamp(remaining_s/life_s) : 0"
+  },
+  "warp": "w0/m0 = bilinear backward warp of frame t-1 (and its planes) with -mv0 sampled at the target pixel, w1/m1 = frame t+1 with +mv1; border clamp (grid_sample align_corners=False)",
+  "output": "y[0] = blend-mask logit m: frame = clamp(sigmoid(m)*w0 + (1-sigmoid(m))*w1 + y[1..3], 0, 1)"
+ }
+}

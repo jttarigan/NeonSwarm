@@ -1,0 +1,30 @@
+{
+  "runId": "2026-09-01T05-38-54Z",
+  "testId": "S2P2-r30p60",
+  "jobIndex": 1,
+  "startedAt": "2026-09-01T05:39:59Z",
+  "endedAt": "2026-09-01T05:41:04Z",
+  "device": {"modelIdentifier":"Xiaomi 2311DRK48G","device":"duchamp","hardware":"mt6897","socModel":"MT6897","socManufacturer":"Mediatek","isSimulator":false,"systemName":"Android","systemVersion":"16 (API 36)","metalDevice":null,"vulkanDevice":"Mali-G615 MC6 (driver 184553472, api 1.3)","maxRefreshHz":60,"supportedRefreshHz":"[30, 60, 90, 120]","processorCount":8,"physicalMemoryMB":11323,"appVersion":"0.2.0","appBuild":"1","buildConfiguration":"Debug"},
+  "renderWidth": 720, "renderHeight": 1280,
+  "renderRateHz": 30, "presentRateHz": 60,
+  "frameGenMode": "NONE",
+  "captureFrames": 0,
+  "finalTick": 3900,
+  "eventHash":"85fc37ce4435c9de","stateHash":"7b91056253b65b9a",
+  "measure": {
+    "frames": 3602, "renderedFrames": 1801, "longFrames": 1,
+    "wallSeconds": 60.016667, "simSeconds": 60.000000,
+    "presentIntervalMs": {"count":3602,"mean":16.6667,"min":8.01808,"max":25.3148,"p50":16.6665,"p95":16.6711,"p99":16.7431,"stddev":0.30372},
+    "cpuEncodeMs": {"count":3602,"mean":0.64784,"min":0.093231,"max":3.50062,"p50":0.444769,"p95":1.42368,"p99":1.59352,"stddev":0.447359},
+    "gpuMs": {"count":3600,"mean":1.97736,"min":0.253846,"max":5.49385,"p50":2.02296,"p95":3.37716,"p99":4.03427,"stddev":1.05582},
+    "enemies": {"count":3602,"mean":247.463,"min":152,"max":250,"p50":250,"p95":250,"p99":250,"stddev":12.5908},
+    "particles": {"count":3602,"mean":5064.42,"min":5008,"max":5164,"p50":5061,"p95":5122,"p99":5144,"stddev":33.8751},
+    "particlesAmbient": {"count":3602,"mean":5000,"min":5000,"max":5000,"p50":5000,"p95":5000,"p99":5000,"stddev":0},
+    "memoryMB": {"count":3602,"mean":257.293,"min":255.445,"max":259.879,"p50":257.445,"p95":259.199,"p99":259.578,"stddev":1.14377},
+    "maxParticlesDropped": 0,
+    "thermalStateStart": 0, "thermalStateEnd": 0,
+    "batteryLevelStart": 0.41, "batteryLevelEnd": 0.41,
+    "droppedSimTimeSeconds": 0.000000
+  },
+  "notes": ["All values measured; empty/nil means not measurable on this platform.","gpu_ms = GPU timestamp query span of the frame's command buffer.","long_frame = present interval > 1.5x expected."]
+}

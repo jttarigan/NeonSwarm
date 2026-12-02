@@ -1,0 +1,18 @@
+{
+  "testId": "FGV-S2P2-MEDIUM-coreml-async",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 5,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 30,
+  "presentRateHz": 60,
+  "frameGenMode": "COREML",
+  "frameGenModel": "FUSION",
+  "frameGenPipeline": "ASYNC",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

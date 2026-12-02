@@ -1,0 +1,22 @@
+{
+  "testId": "S2P2-E4-k128-switch-r30p60-coreml-async",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 300,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 30,
+  "presentRateHz": 60,
+  "frameGenMode": "COREML",
+  "frameGenModel": "FUSION",
+  "frameGenPipeline": "ASYNC",
+  "effectsPreset": "E4",
+  "lightLoop": 128,
+  "modeSchedule": "0:FG,10:N60",
+  "scheduleRepeatSeconds": 20,
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

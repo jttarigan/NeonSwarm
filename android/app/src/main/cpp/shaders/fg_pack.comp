@@ -1,0 +1,73 @@
+#version 450
+// Frame generation, pass 2: builds the NPU input tensor from frames t-1 (0) and t+1 (1) — channel order from the
+// contract: f0, f1, [w0, w1,] m0, m1 — written directly in space-to-depth layout (NHWC [1, Hc/b, Wc/b, cin*b*b],
+// CRD order: channel c*b*b + dy*b + dx) as fp16 pairs; Hc, Wc = frame / fuseDown (the core's resolution). Doing
+// space-to-depth here keeps the NNAPI graph to CONV_2D + ADD (NNAPI's SPACE_TO_DEPTH is DCR-ordered). One
+// invocation = two horizontally adjacent core pixels.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(std430, set = 0, binding = 0) readonly buffer L0 { uint ldr0[]; };
+layout(std430, set = 0, binding = 1) readonly buffer L1 { uint ldr1[]; };
+layout(std430, set = 0, binding = 2) readonly buffer M0 { uint mv0[]; };
+layout(std430, set = 0, binding = 3) readonly buffer M1 { uint mv1[]; };
+layout(std430, set = 0, binding = 4) writeonly buffer X { uint xs[]; };
+layout(std430, set = 0, binding = 5) readonly buffer A0 { uint aux0[]; };
+layout(std430, set = 0, binding = 6) readonly buffer A1 { uint aux1[]; };
+#include "fg_common.glsl"
+DEFINE_FRAME_SAMPLER(sampleFrame0, ldr0, aux0)
+DEFINE_FRAME_SAMPLER(sampleFrame1, ldr1, aux1)
+// One full-resolution pixel's inputs: the frames, their warps (if the contract uses mv) and the masks, warped alike.
+struct Px { vec3 f0, f1, w0, w1; Masks m0, m1; };
+
+Px inputsAt(ivec2 q) {
+    int p = pix(q);
+    Px o;
+    uint c0 = ldr0[p], c1 = ldr1[p];
+    o.f0 = unpackUnorm4x8(c0).rgb; o.f1 = unpackUnorm4x8(c1).rgb;
+    if (pc.useMv != 0) {
+        vec2 s0 = vec2(q) - unpackHalf2x16(mv0[p]), s1 = vec2(q) + unpackHalf2x16(mv1[p]);   // w0 = f0 warped by -mv0, w1 = f1 by +mv1
+        sampleFrame0(s0, o.w0, o.m0); sampleFrame1(s1, o.w1, o.m1);
+    } else {
+        o.w0 = o.f0; o.w1 = o.f1;
+        o.m0 = masksOf(c0, AUX_AT(aux0, p)); o.m1 = masksOf(c1, AUX_AT(aux1, p));
+    }
+    return o;
+}
+
+// Core pixel c: the pixel itself, or (fuseDown > 1) the average of its fuseDown² full-resolution pixels —
+// avg_pool2d: summed row by row, then divided (FrameGen.metal does the same).
+Px coreInputs(ivec2 c) {
+    const int fd = pc.fuseDown;
+    Px v = inputsAt(c * fd);
+    if (fd > 1) {
+        for (int dy = 0; dy < fd; ++dy)
+            for (int dx = 0; dx < fd; ++dx) {
+                if (dx == 0 && dy == 0) continue;
+                Px u = inputsAt(c * fd + ivec2(dx, dy));
+                v.f0 += u.f0; v.f1 += u.f1; v.w0 += u.w0; v.w1 += u.w1;
+                v.m0.a += u.m0.a; v.m0.b += u.m0.b; v.m1.a += u.m1.a; v.m1.b += u.m1.b;
+            }
+        const float n = float(fd * fd);
+        v.f0 /= n; v.f1 /= n; v.w0 /= n; v.w1 /= n;
+        v.m0.a /= n; v.m0.b /= n; v.m1.a /= n; v.m1.b /= n;
+    }
+    return v;
+}
+
+void main() {
+    ivec2 q = ivec2(gl_GlobalInvocationID.x * 2u, gl_GlobalInvocationID.y);   // core pixels (= full-res when fuseDown 1)
+    const int cw = pc.width / pc.fuseDown, ch = pc.height / pc.fuseDown;
+    if (q.x >= cw || q.y >= ch) return;
+    Px a = coreInputs(q), b = coreInputs(ivec2(q.x + 1, q.y));
+    int bb = pc.block * pc.block;
+    int base = ((q.y / pc.block) * (cw / pc.block) + q.x / pc.block) * pc.cin * bb + (q.y % pc.block) * pc.block + (q.x % pc.block);
+    // channel c of the pixel pair → one packed half2 (dx, dx+1 are adjacent in the CRD layout)
+    int o = base;
+#define PUT(VA, VB) { xs[o >> 1] = packHalf2x16(vec2(VA, VB)); o += bb; }
+    PUT(a.f0.r, b.f0.r) PUT(a.f0.g, b.f0.g) PUT(a.f0.b, b.f0.b) PUT(a.f1.r, b.f1.r) PUT(a.f1.g, b.f1.g) PUT(a.f1.b, b.f1.b)
+    if (pc.useMv != 0) {
+        PUT(a.w0.r, b.w0.r) PUT(a.w0.g, b.w0.g) PUT(a.w0.b, b.w0.b) PUT(a.w1.r, b.w1.r) PUT(a.w1.g, b.w1.g) PUT(a.w1.b, b.w1.b)
+    }
+    for (int k = 0; k < pc.nPlanes; ++k) PUT(maskPlane(a.m0, planeSel(k)), maskPlane(b.m0, planeSel(k)))
+    for (int k = 0; k < pc.nPlanes; ++k) PUT(maskPlane(a.m1, planeSel(k)), maskPlane(b.m1, planeSel(k)))
+#undef PUT
+}

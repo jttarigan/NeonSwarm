@@ -1,0 +1,16 @@
+{
+  "testId": "PRIMER",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 10,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 60,
+  "presentRateHz": 60,
+  "frameGenMode": "NONE",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S0",
+  "particlePreset": "P0",
+  "motionPreset": "MEDIUM"
+}

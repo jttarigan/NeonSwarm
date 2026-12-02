@@ -1,0 +1,16 @@
+{
+  "testId": "S2P2-native-E2",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderNative": 1,
+  "renderRateHz": 60,
+  "presentRateHz": 60,
+  "frameGenMode": "NONE",
+  "effectsPreset": "E2",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

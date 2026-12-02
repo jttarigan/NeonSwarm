@@ -1,0 +1,49 @@
+#version 450
+// Frame generation, pass 3 (after the NPU): frame = clamp(sigmoid(m)*w0 + (1-sigmoid(m))*w1 + residual, 0, 1), the
+// recombination FusionNet.forward does after its convolutions. The NPU output is NHWC [1, Hc/b, Wc/b, 4*b*b] fp16 in
+// CRD order (Hc, Wc = frame / fuseDown), read back here (depth-to-space, then a bilinear upsample when fuseDown > 1).
+// Writes the presented image.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(std430, set = 0, binding = 0) readonly buffer L0 { uint ldr0[]; };
+layout(std430, set = 0, binding = 1) readonly buffer L1 { uint ldr1[]; };
+layout(std430, set = 0, binding = 2) readonly buffer M0 { uint mv0[]; };
+layout(std430, set = 0, binding = 3) readonly buffer M1 { uint mv1[]; };
+layout(std430, set = 0, binding = 4) readonly buffer Y { uint ys[]; };
+layout(set = 0, binding = 5, rgba8) writeonly uniform image2D outImage;
+#include "fg_common.glsl"
+DEFINE_LDR_SAMPLER(sampleLdr0, ldr0)
+DEFINE_LDR_SAMPLER(sampleLdr1, ldr1)
+
+// (mask logit, residual rgb) of core pixel c; the core is at (W, H) / fuseDown.
+vec4 yAt(ivec2 c) {
+    const int cw = pc.width / pc.fuseDown, bb = pc.block * pc.block;
+    int base = ((c.y / pc.block) * (cw / pc.block) + c.x / pc.block) * 4 * bb + (c.y % pc.block) * pc.block + (c.x % pc.block);
+    vec4 v;
+    for (int k = 0; k < 4; ++k) { int h = base + k * bb; vec2 two = unpackHalf2x16(ys[h >> 1]); v[k] = (h & 1) != 0 ? two.y : two.x; }
+    return v;
+}
+
+void main() {
+    ivec2 q = ivec2(gl_GlobalInvocationID.xy);
+    if (q.x >= pc.width || q.y >= pc.height) return;
+    int p = pix(q);
+    vec3 b0, b1;
+    if (pc.useMv != 0) {
+        b0 = sampleLdr0(vec2(q) - unpackHalf2x16(mv0[p])); b1 = sampleLdr1(vec2(q) + unpackHalf2x16(mv1[p]));
+    } else {
+        b0 = unpackUnorm4x8(ldr0[p]).rgb; b1 = unpackUnorm4x8(ldr1[p]).rgb;
+    }
+    vec4 yv;
+    if (pc.fuseDown == 1) {
+        yv = yAt(q);
+    } else {   // interpolate(bilinear, align_corners=False) of the core's output, PyTorch's arithmetic order
+        const int fd = pc.fuseDown;
+        ivec2 cs = ivec2(pc.width / fd, pc.height / fd);
+        vec2 s = max((vec2(q) + 0.5) / float(fd) - 0.5, vec2(0.0));
+        ivec2 i0 = ivec2(s), i1 = min(i0 + 1, cs - 1);
+        vec2 a = s - vec2(i0);
+        yv = (1.0 - a.y) * ((1.0 - a.x) * yAt(i0) + a.x * yAt(ivec2(i1.x, i0.y))) + a.y * ((1.0 - a.x) * yAt(ivec2(i0.x, i1.y)) + a.x * yAt(i1));
+    }
+    float mask = 1.0 / (1.0 + exp(-yv.x));
+    imageStore(outImage, q, vec4(clamp(mask * b0 + (1.0 - mask) * b1 + yv.yzw, 0.0, 1.0), 1.0));
+}

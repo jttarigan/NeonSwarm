@@ -1,0 +1,275 @@
+{
+  "build" : {
+    "buildTimeUtc" : "2026-10-02T02:34:35Z",
+    "buildType" : "Debug",
+    "compiler" : "com.apple.compilers.llvm.clang.1_0",
+    "core" : {
+      "buildTimeUtc" : "2026-10-02T02:34:35Z",
+      "compiler" : "clang 21.0.0 (clang-2100.3.34.2)",
+      "fastMath" : false,
+      "fmaContracted" : false,
+      "gitBranch" : "session4-ios-bringup",
+      "gitDirty" : true,
+      "gitSha" : "9810b389424a1baf2e0bc2f0f4349e270859ea8e",
+      "ndebug" : false,
+      "optimized" : false
+    },
+    "gitBranch" : "session4-ios-bringup",
+    "gitDirty" : true,
+    "gitSha" : "9810b389424a1baf2e0bc2f0f4349e270859ea8e",
+    "sdk" : "iphonesimulator27.0",
+    "xcode" : "2700",
+    "xcodeBuild" : "27A266a"
+  },
+  "captureFrames" : 0,
+  "device" : {
+    "appBuild" : "1",
+    "appVersion" : "0.1.0",
+    "buildConfiguration" : "Debug",
+    "coreVersion" : "0.2.0",
+    "device" : null,
+    "hardware" : null,
+    "isSimulator" : true,
+    "maxRefreshHz" : 60,
+    "metalDevice" : "Apple iOS simulator GPU",
+    "metalGpuFamily" : 2,
+    "metalfxFrameInterpolation" : null,
+    "metalfxSpatialScaling" : null,
+    "metalfxTemporalScaling" : null,
+    "modelIdentifier" : "iPhone18,3",
+    "neuralEngineAvailable" : false,
+    "neuralEngineCores" : 0,
+    "nnapiAcceleratorAvailable" : null,
+    "nnapiDevices" : null,
+    "osBuild" : "25G83",
+    "osFingerprint" : null,
+    "osIncremental" : null,
+    "physicalMemoryMB" : 24576,
+    "processorCount" : 10,
+    "screenPointsHeight" : 874,
+    "screenPointsWidth" : 402,
+    "screenScale" : 3,
+    "securityPatch" : null,
+    "socManufacturer" : null,
+    "socModel" : null,
+    "supportedRefreshHz" : null,
+    "supportsFamilyApple7" : false,
+    "systemName" : "iOS",
+    "systemVersion" : "27.0",
+    "vulkanDevice" : null
+  },
+  "endedAt" : "2026-10-02T02:35:31Z",
+  "eventHash" : "80e30e7e04442292",
+  "finalTick" : 600,
+  "frameGenBackend" : {
+    "available" : true,
+    "backend" : "COREML",
+    "block" : 4,
+    "computePlan" : {
+      "preferredDeviceOps" : {
+        "cpu" : 12
+      }
+    },
+    "computeUnits" : "cpuAndNeuralEngine",
+    "firstPredictMs" : 20.2,
+    "frameGenModel" : "FUSION",
+    "gpuProfileMs" : {
+      "compose" : {
+        "count" : 300,
+        "mean" : 0.063,
+        "min" : 0.034,
+        "p50" : 0.062,
+        "p95" : 0.076
+      },
+      "pack" : {
+        "count" : 300,
+        "mean" : 0.022,
+        "min" : 0.006,
+        "p50" : 0.012,
+        "p95" : 0.027
+      },
+      "prep" : {
+        "count" : 300,
+        "mean" : 0.034,
+        "min" : 0.014,
+        "p50" : 0.025,
+        "p95" : 0.044
+      },
+      "present" : {
+        "count" : 300,
+        "mean" : 0.065,
+        "min" : 0.037,
+        "p50" : 0.06,
+        "p95" : 0.072
+      },
+      "scene" : {
+        "count" : 300,
+        "mean" : 0.095,
+        "min" : 0.048,
+        "p50" : 0.087,
+        "p95" : 0.139
+      },
+      "total" : {
+        "count" : 300,
+        "mean" : 0.279,
+        "min" : 0.157,
+        "p50" : 0.248,
+        "p95" : 0.334
+      }
+    },
+    "gpuProfileNote" : "-fgProfile 1: each generated frame's passes in separate command buffers (scene = scene+aux, prep, pack, compose, present; total = their sum = gpu_ms); whole job incl. warm-up",
+    "inputBacking" : "iosurface",
+    "loadMs" : 409.2,
+    "model" : "fusion core: x [1,320,320,180] fp16 -> y [1,64,320,180] (20 input channels at 720x1280, space-to-depth block 4); planes [\"born\", \"dying\", \"particle\", \"solid\"], born window 1.0, mv true",
+    "modelOrigin" : "bundle",
+    "modelSource" : {
+      "deployedAtUtc" : "2026-10-02T02:34:35Z",
+      "exportCommit" : "uncommitted",
+      "run" : "pilot",
+      "weightsSha256" : "2a0f61d1cc5fee379f28c13858b8f9aaee2e850aedd1735289b68df8c0518277"
+    },
+    "outputBacking" : "iosurface",
+    "tensorLayout" : "nchw_s2d_crd"
+  },
+  "frameGenMode" : "COREML",
+  "frameGenModel" : "FUSION",
+  "hudEnabled" : false,
+  "interruptions" : [
+
+  ],
+  "jobIndex" : 0,
+  "measure" : {
+    "batteryLevelEnd" : null,
+    "batteryLevelStart" : null,
+    "cpuEncodeMs" : {
+      "count" : 302,
+      "max" : 2.722166682360694,
+      "mean" : 0.245286423627392,
+      "min" : 0.02470830804668367,
+      "p50" : 0.3466666676104069,
+      "p95" : 0.4611875119735487,
+      "p99" : 0.8726191494497485,
+      "stddev" : 0.2644189389656911
+    },
+    "droppedSimTimeSeconds" : 0,
+    "enemies" : {
+      "count" : 302,
+      "max" : 250,
+      "mean" : 220.3476821192053,
+      "min" : 152,
+      "p50" : 234,
+      "p95" : 250,
+      "p99" : 250,
+      "stddev" : 32.978845988101156
+    },
+    "fgMs" : {
+      "count" : 151,
+      "max" : 9.705166681669652,
+      "mean" : 7.9988518214032105,
+      "min" : 7.252041657920927,
+      "p50" : 7.925708312541246,
+      "p95" : 8.866770833265036,
+      "p99" : 9.572583338012919,
+      "stddev" : 0.48061886112376434
+    },
+    "frames" : 302,
+    "generatedFrames" : 151,
+    "gpuMs" : {
+      "count" : 301,
+      "max" : 2.1922499872744083,
+      "mean" : 0.1862295115238173,
+      "min" : 0.04695833195000887,
+      "p50" : 0.19258333486504853,
+      "p95" : 0.3204166714567691,
+      "p99" : 0.4593749763444066,
+      "stddev" : 0.1587135025840762
+    },
+    "longFrames" : 4,
+    "longPresentedFrames" : 0,
+    "maxParticlesDropped" : 0,
+    "memoryMB" : {
+      "count" : 302,
+      "max" : 16.23664093017578,
+      "mean" : 16.189972883818164,
+      "min" : 16.11164093017578,
+      "p50" : 16.20539093017578,
+      "p95" : 16.23664093017578,
+      "p99" : 16.23664093017578,
+      "stddev" : 0.04283752935239981
+    },
+    "particles" : {
+      "count" : 302,
+      "max" : 5116,
+      "mean" : 5060.543046357616,
+      "min" : 5010,
+      "p50" : 5061,
+      "p95" : 5096.85,
+      "p99" : 5111,
+      "stddev" : 22.757353836367134
+    },
+    "particlesAmbient" : {
+      "count" : 302,
+      "max" : 5000,
+      "mean" : 5000,
+      "min" : 5000,
+      "p50" : 5000,
+      "p95" : 5000,
+      "p99" : 5000,
+      "stddev" : 0
+    },
+    "presentIntervalMs" : {
+      "count" : 302,
+      "max" : 83.74958334024996,
+      "mean" : 17.38403476815168,
+      "min" : 16.200291662244126,
+      "p50" : 16.667354153469205,
+      "p95" : 16.74967084254604,
+      "p99" : 66.16179499658801,
+      "stddev" : 6.262805488112294
+    },
+    "presentedIntervalMs" : null,
+    "renderedFrames" : 151,
+    "simSeconds" : 5.000000476837158,
+    "thermalStateEnd" : 0,
+    "thermalStateStart" : 0,
+    "wallSeconds" : 5.2333090416505
+  },
+  "notes" : [
+    "All values measured; empty\/nil means not measurable on this platform.",
+    "LOCKSTEP: every draw advances exactly 1 simulation tick(s) (sim_steps), so per-frame content is identical across devices\/runs; a stalled frame delays the simulation instead of dropping ticks (droppedSimTimeSeconds stays 0) - look at present interval maxima for stalls.",
+    "cpu_encode_ms = CPU time to build + commit the frame's command buffer, after the in-flight wait and excluding drawable acquisition (same span as Android's post-acquire timer); on generated frames also excluding the GPU wait and the Core ML prediction.",
+    "fg_ms = Core ML prediction wall time of the generated frame (generated=1); the Metal prep\/pack\/compose passes are part of gpu_ms, which sums the frame's two command buffers.",
+    "gpu_ms = MTLCommandBuffer gpuEndTime-gpuStartTime (includes both passes).",
+    "present_interval_ms = delta between draw-callback starts (CACurrentMediaTime at the top of draw(in:)), not presentation timestamps.",
+    "presented_interval_ms = delta between MTLDrawable.presentedTime of consecutive presented frames (true presentation interval); empty until the presented handler fires, so the last frames of a job can be blank. longPresentedFrames = presented intervals > 1.5x expected (true drops).",
+    "long_frame = present interval > 1.5x expected (callback-based).",
+    "stateStart\/stateEnd = platform state sampled at job start\/end (batteryState, lowPowerMode, brightness 0..1, refreshHz = UIScreen.maximumFramesPerSecond, thermalState); build = git + toolchain + core compile facts of this binary.",
+    "interruptions = platform events during this job (kind, wallS since job start, phase): inactive\/active = app lost\/regained focus, background, memoryWarning, batteryStateChanged, lowPowerModeChanged. A job with any entry is not a clean sample.",
+    "CAMetalLayer drawable pool = default (3).",
+    "SIMULATOR RUN: timing\/thermal\/memory are not representative of hardware."
+  ],
+  "presentRateHz" : 60,
+  "renderHeight" : 1280,
+  "renderRateHz" : 30,
+  "renderWidth" : 720,
+  "runId" : "2026-10-02T02-35-20",
+  "startedAt" : "2026-10-02T02:35:20Z",
+  "stateEnd" : {
+    "batteryState" : "unknown",
+    "brightness" : 0.5,
+    "brightnessAuto" : null,
+    "lowPowerMode" : false,
+    "refreshHz" : 60,
+    "thermalState" : 0
+  },
+  "stateHash" : "956ae5c82da95d04",
+  "stateStart" : {
+    "batteryState" : "unknown",
+    "brightness" : 0.5,
+    "brightnessAuto" : null,
+    "lowPowerMode" : false,
+    "refreshHz" : 60,
+    "thermalState" : 0
+  },
+  "testId" : "FGV-S2P2-MEDIUM-coreml"
+}

@@ -1,0 +1,93 @@
+{
+ "thermalKeyed": false,
+ "settleS": 1.0,
+ "filters": {
+  "render": "720x1280",
+  "power": "charging",
+  "test": null,
+  "noPower": []
+ },
+ "cells": [
+  {
+   "device": "Xiaomi 2311DRK48G",
+   "mode": "FG-ASYNC2",
+   "lightLoop": 192,
+   "thermal": null,
+   "frames": 3602,
+   "jobs": 1,
+   "lateFrac": 0.11382565241532482,
+   "gpuMsMean": 13.346735277777778,
+   "gpuMsP50": 13.308,
+   "gpuMsRenderedP50": 25.157,
+   "intervalMsMean": 17.059748473070517,
+   "powerW": null,
+   "powerSamples": 0,
+   "mJPerFrame": null
+  },
+  {
+   "device": "Xiaomi 2311DRK48G",
+   "mode": "FG-ASYNC2",
+   "lightLoop": 256,
+   "thermal": null,
+   "frames": 10806,
+   "jobs": 3,
+   "lateFrac": 0.3150101795298908,
+   "gpuMsMean": 16.272704722222223,
+   "gpuMsP50": 15.956999999999999,
+   "gpuMsRenderedP50": 31.031,
+   "intervalMsMean": 19.627618267629096,
+   "powerW": null,
+   "powerSamples": 0,
+   "mJPerFrame": null
+  },
+  {
+   "device": "Xiaomi 2311DRK48G",
+   "mode": "FG-SERIAL",
+   "lightLoop": 192,
+   "thermal": null,
+   "frames": 3602,
+   "jobs": 1,
+   "lateFrac": 0.5,
+   "gpuMsMean": 13.488641944444444,
+   "gpuMsP50": 12.831499999999998,
+   "gpuMsRenderedP50": 26.603,
+   "intervalMsMean": 25.876980843975566,
+   "powerW": null,
+   "powerSamples": 0,
+   "mJPerFrame": null
+  },
+  {
+   "device": "Xiaomi 2311DRK48G",
+   "mode": "N60",
+   "lightLoop": 192,
+   "thermal": null,
+   "frames": 3602,
+   "jobs": 1,
+   "lateFrac": 0.001665741254858412,
+   "gpuMsMean": 19.773366666666664,
+   "gpuMsP50": 19.802,
+   "gpuMsRenderedP50": 19.802,
+   "intervalMsMean": 21.25260188784009,
+   "powerW": null,
+   "powerSamples": 0,
+   "mJPerFrame": null
+  },
+  {
+   "device": "Xiaomi 2311DRK48G",
+   "mode": "N60",
+   "lightLoop": 256,
+   "thermal": null,
+   "frames": 10806,
+   "jobs": 3,
+   "lateFrac": 0.9019988895058301,
+   "gpuMsMean": 24.987148055555558,
+   "gpuMsP50": 24.976,
+   "gpuMsRenderedP50": 24.976,
+   "intervalMsMean": 26.18726115121229,
+   "powerW": null,
+   "powerSamples": 0,
+   "mJPerFrame": null
+  }
+ ],
+ "switches": []
+}
