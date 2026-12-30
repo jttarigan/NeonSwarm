@@ -1,0 +1,34 @@
+#version 450
+// Frame generation, pass 1 (after every scene render): the frame as presented (LDR) and the engine-side planes
+// the interpolator consumes — port of data.planes() in training/nsfg/data.py and fgPrep in FrameGen.metal.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 0) uniform sampler2D hdr;         // offscreen scene (R16G16B16A16_SFLOAT)
+layout(set = 0, binding = 1) uniform sampler2D auxMotion;   // mv_x, mv_y (px per tick), age_s, overlap
+layout(set = 0, binding = 2) uniform sampler2D auxClass;    // class, remaining_s
+layout(std430, set = 0, binding = 3) writeonly buffer Ldr { uint ldr[]; };
+layout(std430, set = 0, binding = 4) writeonly buffer Mv { uint mvOut[]; };
+layout(std430, set = 0, binding = 5) writeonly buffer Aux { uint aux[]; };
+#include "fg_common.glsl"
+void main() {
+    ivec2 q = ivec2(gl_GlobalInvocationID.xy);
+    if (q.x >= pc.width || q.y >= pc.height) return;
+    int p = pix(q);
+    vec3 c = texelFetch(hdr, q, 0).rgb;
+    vec4 m = texelFetch(auxMotion, q, 0);
+    vec2 k = texelFetch(auxClass, q, 0).rg;
+    float cls = floor(k.x + 0.5);
+    bool fg = cls > 0.5;
+    float age = m.z, rem = k.y;
+    vec2 mv = fg ? m.xy : pc.bgMv;                           // the aux plane only covers object cores
+    float born = (fg && age < pc.bornWindow * pc.tickS) ? 1.0 : 0.0;
+    float dying = (fg && rem > 0.0 && rem <= 2.0 * pc.tickS) ? 1.0 : 0.0;
+    float particle = (cls > 0.5 && cls < 1.5) ? 1.0 : 0.0;
+    float solid = cls > 1.5 ? 1.0 : 0.0;
+    float youth = fg ? 1.0 - clamp(age / pc.lifeS, 0.0, 1.0) : 0.0;
+    float doom = (fg && rem >= 0.0) ? 1.0 - clamp(rem / pc.lifeS, 0.0, 1.0) : 0.0;
+    uint bits = uint(born) | uint(dying) << 1 | uint(particle) << 2 | uint(solid) << 3;
+    // RGB == blitFS tonemap into BGRA8; the alpha byte carries the binary planes.
+    ldr[p] = (packUnorm4x8(vec4(clamp(1.0 - exp(-c * pc.exposure), 0.0, 1.0), 0.0)) & 0x00FFFFFFu) | (bits << 24);
+    mvOut[p] = packHalf2x16(mv);
+    if (pc.auxPlanes != 0) aux[p] = packHalf2x16(vec2(youth, doom));
+}

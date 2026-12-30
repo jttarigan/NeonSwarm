@@ -1,0 +1,17 @@
+{
+  "testId": "S2P2-E2-r60p120-metalfx",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 60,
+  "presentRateHz": 120,
+  "frameGenMode": "METALFX",
+  "effectsPreset": "E2",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

@@ -1,0 +1,23 @@
+window 1505: 2 frames < half the median 60: dropped
+# tools/policy_replay.py replay docs/ks/reanalysis/M3-poco-20261129-table.json results/android/NeonSwarmResults/2026-11-29T10-15-44Z/01-S2P2-E4-sched256 --objective gpu
+
+== trace results/android/NeonSwarmResults/2026-11-29T10-15-44Z/01-S2P2-E4-sched256  device Xiaomi 2311DRK48G  1500 windows of 1 s  modes N60, FG-ASYNC2
+objective: GPU ms; excluded modes: none
+-- Lmax 1 periods, late <= 1 %
+policy                        mJ/frame  late % lat mean lat p99  sw/min     gap  miss
+fixed N60                        42.84   17.14     0.00       0    0.00   26.7%     0
+fixed FG-ASYNC2                  65.29    8.52     3.00       3    0.00   93.1%     0
+oracle                           33.82    0.01     0.00       0    0.00    0.0%   600
+threshold d=0.1 h=2              42.84   17.14     0.00       0    0.00   26.7%     0
+-- Lmax 2 periods, late <= 1 %
+policy                        mJ/frame  late % lat mean lat p99  sw/min     gap  miss
+fixed N60                        42.84   17.14     0.00       0    0.00   26.7%     0
+fixed FG-ASYNC2                  65.29    8.52     3.00       3    0.00   93.1%     0
+oracle                           33.82    0.01     0.00       0    0.00    0.0%   600
+threshold d=0.1 h=2              42.84   17.14     0.00       0    0.00   26.7%     0
+-- Lmax 3 periods, late <= 1 %
+policy                        mJ/frame  late % lat mean lat p99  sw/min     gap  miss
+fixed N60                        42.84   17.14     0.00       0    0.00  -15.6%     0
+fixed FG-ASYNC2                  65.29    8.52     3.00       3    0.00   28.6%     0
+oracle                           50.77    0.01     2.00       3    0.40    0.0%   600
+threshold d=0.1 h=2              42.84   17.14     0.00       0    0.00  -15.6%     0

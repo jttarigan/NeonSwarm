@@ -1,0 +1,126 @@
+{
+ "what": "Fig. S2 crops (R2-13(5)/C18)",
+ "checkpoint": {
+  "path": "training/runs/pilot/best.pt",
+  "iter": 30000,
+  "args": {
+   "data": "data\\pilot-v0",
+   "name": "pilot",
+   "iters": 40000,
+   "batch": 4,
+   "crop": 256,
+   "lr": 0.0003,
+   "workers": 8,
+   "region_weight": 4.0,
+   "no_mv": false,
+   "no_masks": false,
+   "val_every": 2000,
+   "val_items": 60,
+   "smoke": false
+  }
+ },
+ "crop": 96,
+ "upscale": 10,
+ "dpi": 600,
+ "width_mm": 178.0,
+ "torch": "2.8.0",
+ "seconds": 7.754015922546387,
+ "rows": [
+  {
+   "label": "a",
+   "sequence": "CAP-S2P2-FAST-s12345-w25",
+   "rule": "max",
+   "triplet": 112,
+   "target_frame": 113,
+   "target_file": "F00113.png",
+   "born_px_frame": 2403,
+   "crop_yx": [
+    803,
+    382
+   ],
+   "born_px_crop": 592,
+   "dying_px_crop": 0,
+   "particle_px_crop": 1158,
+   "psnr_frame": {
+    "model": 31.106763660042308,
+    "warp": 28.333378009946287
+   },
+   "psnr_frame_born": {
+    "model": 13.485388737572372,
+    "warp": 13.537837282281926
+   },
+   "psnr_crop": {
+    "model": 20.67013110230738,
+    "warp": 19.967016701216288
+   },
+   "psnr_crop_born": {
+    "model": 11.101795903754786,
+    "warp": 11.701590728350748
+   }
+  },
+  {
+   "label": "b",
+   "sequence": "CAP-S2P2-FAST-s12345-w25",
+   "rule": "median",
+   "triplet": 115,
+   "target_frame": 116,
+   "target_file": "F00116.png",
+   "born_px_frame": 1625,
+   "crop_yx": [
+    499,
+    476
+   ],
+   "born_px_crop": 113,
+   "dying_px_crop": 0,
+   "particle_px_crop": 628,
+   "psnr_frame": {
+    "model": 31.18938228929421,
+    "warp": 28.461476988926368
+   },
+   "psnr_frame_born": {
+    "model": 12.585803933630952,
+    "warp": 12.58675743695569
+   },
+   "psnr_crop": {
+    "model": 31.256356849777532,
+    "warp": 28.882063398622797
+   },
+   "psnr_crop_born": {
+    "model": 15.784159316517943,
+    "warp": 16.728149505827346
+   }
+  },
+  {
+   "label": "c",
+   "sequence": "CAP-S2P2-SLOW-s12345-w45",
+   "rule": "max",
+   "triplet": 56,
+   "target_frame": 57,
+   "target_file": "F00057.png",
+   "born_px_frame": 1694,
+   "crop_yx": [
+    114,
+    423
+   ],
+   "born_px_crop": 898,
+   "dying_px_crop": 0,
+   "particle_px_crop": 549,
+   "psnr_frame": {
+    "model": 35.56769279972756,
+    "warp": 32.52852772221404
+   },
+   "psnr_frame_born": {
+    "model": 15.911667043872432,
+    "warp": 15.451155462559276
+   },
+   "psnr_crop": {
+    "model": 24.50892726332157,
+    "warp": 23.426242433809612
+   },
+   "psnr_crop_born": {
+    "model": 15.229403194207663,
+    "warp": 13.96120331218058
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "testId": "S2P2-native-E1-r60p120-fgnet",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderNative": 1,
+  "renderRateHz": 60,
+  "presentRateHz": 120,
+  "frameGenMode": "NNAPI",
+  "frameGenModel": "FUSION",
+  "effectsPreset": "E1",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

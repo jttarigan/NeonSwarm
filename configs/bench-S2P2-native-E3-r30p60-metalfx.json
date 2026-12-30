@@ -1,0 +1,16 @@
+{
+  "testId": "S2P2-native-E3-r30p60-metalfx",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderNative": 1,
+  "renderRateHz": 30,
+  "presentRateHz": 60,
+  "frameGenMode": "METALFX",
+  "effectsPreset": "E3",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

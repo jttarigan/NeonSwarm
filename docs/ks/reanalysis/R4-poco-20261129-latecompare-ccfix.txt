@@ -1,0 +1,7 @@
+FrameTimeline surface frames of layer *neonswarm*: 25
+using SurfaceFlinger display frames instead (layer NULL): 16728
+job | coverage | display late % | callback late % | diff pp | p50 / p99 ms | present types | verdict
+2026-11-29T10-08-48Z/01-S2P2-E4-k256-r30p60-fgnet-async2 | 100 % | 5.00 | 30.26 | -25.26 | 16.65 / 25.20 | {'On-time Present': 2156, 'Late Present': 1342} | NOT validated
+2026-11-29T10-08-48Z/02-S2P2-E4-k192 | 100 % | 12.26 | 0.28 | +11.98 | 24.63 / 25.33 | {'Late Present': 3508} | NOT validated
+2026-11-29T10-08-48Z/03-S2P2-E4-k192-r30p60-fgnet-async2 | 100 % | 1.12 | 6.52 | -5.40 | 16.61 / 25.01 | {'On-time Present': 3112, 'Late Present': 370} | NOT validated
+2026-11-29T10-08-48Z/04-S2P2-E4-k256 | 100 % | 30.98 | 83.15 | -52.17 | 24.92 / 33.51 | {'Late Present': 3529} | NOT validated

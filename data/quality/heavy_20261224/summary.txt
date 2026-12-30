@@ -1,0 +1,27 @@
+
+E0: 1490 triplets, PSNR dB | SSIM
+                       model     mv_warp_blend             blend            repeat
+whole          30.90 | 0.935     28.83 | 0.892     23.54 | 0.687     21.41 | 0.670   lead +2.07 dB, SSIM +0.0431
+particle       21.04 | 0.674     20.20 | 0.596     17.00 | 0.254     16.32 | 0.235   lead +0.85 dB, SSIM +0.0781
+solid          28.25 | 0.933     26.65 | 0.896     18.60 | 0.440     16.51 | 0.372   lead +1.60 dB, SSIM +0.0365
+born           14.54 | 0.389     14.80 | 0.363     12.87 | 0.068     12.37 | 0.055   lead -0.26 dB, SSIM +0.0259
+dying          31.89 | 0.926     29.05 | 0.875     25.57 | 0.720     22.93 | 0.710   lead +2.84 dB, SSIM +0.0515
+
+H192: 1490 triplets, PSNR dB | SSIM
+                       model     mv_warp_blend             blend            repeat
+whole          30.67 | 0.929     29.25 | 0.897     24.09 | 0.685     21.91 | 0.664   lead +1.42 dB, SSIM +0.0326
+particle       21.10 | 0.682     20.43 | 0.614     17.17 | 0.265     16.45 | 0.248   lead +0.67 dB, SSIM +0.0682
+solid          29.00 | 0.936     28.10 | 0.915     20.47 | 0.570     18.33 | 0.495   lead +0.89 dB, SSIM +0.0209
+born           14.54 | 0.390     14.96 | 0.385     13.01 | 0.083     12.36 | 0.069   lead -0.41 dB, SSIM +0.0053
+dying          30.90 | 0.917     29.27 | 0.878     25.43 | 0.700     22.76 | 0.685   lead +1.64 dB, SSIM +0.0388
+
+lead per sequence, E0 -> H192:
+  S2P2-SLOW-s12345-w45       +1.33 -> +0.47 dB
+  S2P2-MEDIUM-s12345-w5      +2.73 -> +1.95 dB
+  S2P2-FAST-s12345-w25       +2.18 -> +1.46 dB
+  S2P2-EXTREME-s12345-w45    +1.69 -> +1.11 dB
+  S3P3-MEDIUM-s12345-w5      +2.38 -> +1.80 dB
+load steps on S2P2 MEDIUM: E0 +2.73 dB, E3 +2.03 dB, H128 +1.98 dB, H192 +1.95 dB, H256 +1.92 dB
+
+check 3: new E0 lead 2.07 dB, submitted 2.07 (limit 0.05): agrees
+D at H192 = 1.42 dB, sequences with D <= 0: 0 of 5 -> outcome A, holds; SSIM sign agrees: True

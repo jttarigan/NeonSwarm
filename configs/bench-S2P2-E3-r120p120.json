@@ -1,0 +1,17 @@
+{
+  "testId": "S2P2-E3-r120p120",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 120,
+  "presentRateHz": 120,
+  "frameGenMode": "NONE",
+  "effectsPreset": "E3",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "MEDIUM"
+}

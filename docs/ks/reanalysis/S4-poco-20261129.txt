@@ -1,0 +1,25 @@
+| device | k | mode | GPU p50 ms | GPU/pair ms | NPU p50 ms | late % | interval ms | speed | on time | clock MHz | state | run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Poco X6 Pro | 192 | FG-ASYNC2 | 21.2 | 22.5 | 5.5 | 2.0 | 16.68 | 1.00 | no | 740 | unplugged/120Hz | 2026-11-29T09-48-14Z |
+| Poco X6 Pro | 192 | FG-ASYNC2 | 24.9 | 26.6 | 5.5 | 4.8 | 16.74 | 1.00 | no | 601 | unplugged/120Hz | 2026-11-29T09-54-56Z |
+| Poco X6 Pro | 192 | FG-ASYNC2 | 24.8 | 26.5 | 5.6 | 7.3 | 16.81 | 0.99 | no | 601 | unplugged/120Hz | 2026-11-29T10-01-52Z |
+| Poco X6 Pro | 192 | FG-ASYNC2 | 24.8 | 26.5 | 5.6 | 6.5 | 16.78 | 0.99 | no | 601 | unplugged/120Hz | 2026-11-29T10-08-48Z |
+| Poco X6 Pro | 192 | N60 | 16.2 | 16.2 | - | 0.1 | 17.47 | 0.95 | no | 740 | unplugged/120Hz | 2026-11-29T09-48-14Z |
+| Poco X6 Pro | 192 | N60 | 19.7 | 19.7 | - | 0.1 | 21.21 | 0.79 | no | 601 | unplugged/120Hz | 2026-11-29T09-54-56Z |
+| Poco X6 Pro | 192 | N60 | 19.7 | 19.7 | - | 0.1 | 21.15 | 0.79 | no | 601 | unplugged/120Hz | 2026-11-29T10-01-52Z |
+| Poco X6 Pro | 192 | N60 | 19.7 | 19.7 | - | 0.3 | 20.99 | 0.79 | no | 601 | unplugged/120Hz | 2026-11-29T10-08-48Z |
+| Poco X6 Pro | 256 | FG-ASYNC2 | 30.7 | 32.4 | 5.6 | 31.2 | 19.53 | 0.85 | no | 601 | unplugged/120Hz | 2026-11-29T09-48-14Z |
+| Poco X6 Pro | 256 | FG-ASYNC2 | 30.6 | 32.3 | 5.7 | 30.4 | 19.59 | 0.85 | no | 601 | unplugged/120Hz | 2026-11-29T09-54-56Z |
+| Poco X6 Pro | 256 | FG-ASYNC2 | 30.6 | 32.2 | 5.8 | 30.6 | 19.65 | 0.85 | no | 601 | unplugged/120Hz | 2026-11-29T10-01-52Z |
+| Poco X6 Pro | 256 | FG-ASYNC2 | 30.6 | 32.3 | 5.7 | 30.3 | 19.57 | 0.85 | no | 601 | unplugged/120Hz | 2026-11-29T10-08-48Z |
+| Poco X6 Pro | 256 | N60 | 25.1 | 25.1 | - | 87.5 | 26.51 | 0.63 | no | 601 | unplugged/120Hz | 2026-11-29T09-48-14Z |
+| Poco X6 Pro | 256 | N60 | 25.1 | 25.1 | - | 97.9 | 26.72 | 0.62 | no | 601 | unplugged/120Hz | 2026-11-29T09-54-56Z |
+| Poco X6 Pro | 256 | N60 | 25.1 | 25.1 | - | 97.9 | 26.75 | 0.62 | no | 601 | unplugged/120Hz | 2026-11-29T10-01-52Z |
+| Poco X6 Pro | 256 | N60 | 25.0 | 25.0 | - | 83.1 | 26.41 | 0.63 | no | 601 | unplugged/120Hz | 2026-11-29T10-08-48Z |
+| Poco X6 Pro | 192 | FG-ASYNC2 | 24.9 | 26.6 | 5.5 | 6.5 | 16.82 | 0.99 | no | 601 | charging/120Hz | 2026-11-29T11-23-40Z |
+| Poco X6 Pro | 192 | N60 | 19.7 | 19.7 | - | 0.3 | 20.96 | 0.79 | no | 601 | charging/120Hz | 2026-11-29T11-23-40Z |
+| Poco X6 Pro | 256 | FG-ASYNC2 | 30.7 | 32.4 | 5.8 | 30.1 | 19.71 | 0.85 | no | 601 | charging/120Hz | 2026-11-29T11-23-40Z |
+| Poco X6 Pro | 256 | N60 | 24.9 | 24.9 | - | 83.5 | 26.30 | 0.63 | no | 601 | charging/120Hz | 2026-11-29T11-23-40Z |
+
+break-even Poco X6 Pro (battery): none (native late from k192; no FG mode on time in every launch where native fails)
+break-even Poco X6 Pro (plugged): none (native late from k192; no FG mode on time in every launch where native fails)

@@ -1,0 +1,48 @@
+{
+  "nnapi_device_count": 4,
+  "model": "conv3x3 stack (8→Cmid…→4) NHWC, random constant weights; fp16 (relaxed) or QUANT8_ASYMM with INT32 bias",
+  "method": "ANeuralNetworksCompilation_createForDevices (single device, no CPU fallback), PREFER_SUSTAINED_SPEED, 5 warm-up + 30 timed executions; 'copy' = CPU-side buffers, 'ahb' = AHardwareBuffer-backed ANeuralNetworksMemory, 'burst' = ANeuralNetworksBurst",
+  "configs": [
+    {"label": "720x1280 c16 fp16 copy", "input_bytes": 14745600, "gmac_per_inference": 3.716, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 274.8, "runs": 30, "min_ms": 22.28, "median_ms": 25.92, "p90_ms": 39.51, "mean_ms": 27.75, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 111.9, "runs": 30, "min_ms": 24.51, "median_ms": 26.06, "p90_ms": 28.38, "mean_ms": 26.39, "error": ""},
+      {"name": "nnapi-reference", "type": "CPU", "version": "OS3.0.5.0.WNLIDXM", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 0.1, "runs": 30, "min_ms": 1017.51, "median_ms": 1039.89, "p90_ms": 1054.69, "mean_ms": 1037.76, "error": ""}
+    ]},
+    {"label": "720x1280 c16 fp16 ahb+burst", "input_bytes": 14745600, "gmac_per_inference": 3.716, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 168.5, "runs": 30, "min_ms": 4.10, "median_ms": 4.30, "p90_ms": 4.58, "mean_ms": 4.35, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 125.4, "runs": 30, "min_ms": 4.12, "median_ms": 4.25, "p90_ms": 4.45, "mean_ms": 4.28, "error": ""}
+    ]},
+    {"label": "720x1280 io-floor 1conv fp16 ahb+burst", "input_bytes": 14745600, "gmac_per_inference": 0.265, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 37.4, "runs": 30, "min_ms": 1.64, "median_ms": 1.77, "p90_ms": 2.08, "mean_ms": 1.80, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 40.1, "runs": 30, "min_ms": 1.63, "median_ms": 1.87, "p90_ms": 2.37, "mean_ms": 2.10, "error": ""}
+    ]},
+    {"label": "720x1280 c16 q8 ahb+burst", "input_bytes": 7372800, "gmac_per_inference": 3.716, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 130.2, "runs": 30, "min_ms": 5.28, "median_ms": 5.65, "p90_ms": 6.10, "mean_ms": 5.70, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 125.1, "runs": 30, "min_ms": 5.14, "median_ms": 5.67, "p90_ms": 6.00, "mean_ms": 5.73, "error": ""}
+    ]},
+    {"label": "720x1280 c32 q8 ahb+burst", "input_bytes": 7372800, "gmac_per_inference": 11.679, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 122.1, "runs": 30, "min_ms": 6.49, "median_ms": 6.91, "p90_ms": 7.12, "mean_ms": 6.90, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 126.9, "runs": 30, "min_ms": 6.49, "median_ms": 7.27, "p90_ms": 8.02, "mean_ms": 7.35, "error": ""}
+    ]},
+    {"label": "360x640 c16 fp16 ahb+burst", "input_bytes": 3686400, "gmac_per_inference": 0.929, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 105.6, "runs": 30, "min_ms": 1.49, "median_ms": 1.62, "p90_ms": 2.03, "mean_ms": 1.69, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 109.0, "runs": 30, "min_ms": 1.50, "median_ms": 1.62, "p90_ms": 2.01, "mean_ms": 1.69, "error": ""}
+    ]},
+    {"label": "360x640 c16 q8 ahb+burst", "input_bytes": 1843200, "gmac_per_inference": 0.929, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 106.5, "runs": 30, "min_ms": 1.85, "median_ms": 2.04, "p90_ms": 2.45, "mean_ms": 2.11, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 111.6, "runs": 30, "min_ms": 1.87, "median_ms": 2.03, "p90_ms": 2.21, "mean_ms": 2.06, "error": ""}
+    ]},
+    {"label": "360x640 c32 q8 ahb+burst", "input_bytes": 1843200, "gmac_per_inference": 2.920, "devices": [
+      {"name": "mtk-dsp_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": false, "compile_ms": -1.0, "runs": 0, "min_ms": -1.00, "median_ms": -1.00, "p90_ms": -1.00, "mean_ms": -1.00, "error": "device does not support all ops (no fallback allowed)"},
+      {"name": "mtk-mdla_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 105.5, "runs": 30, "min_ms": 2.29, "median_ms": 2.48, "p90_ms": 2.70, "mean_ms": 2.50, "error": ""},
+      {"name": "mtk-neuron_shim", "type": "ACCELERATOR", "version": "7.2.4", "feature_level": 1000008, "all_ops_supported": true, "compile_ms": 114.5, "runs": 30, "min_ms": 2.27, "median_ms": 2.42, "p90_ms": 2.77, "mean_ms": 2.46, "error": ""}
+    ]}
+  ]
+}

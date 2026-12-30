@@ -1,0 +1,13 @@
+job | coverage | display late % | callback late % | diff pp | p50 / p99 ms | present types | verdict
+2026-11-25T03-21-15Z/01-S2P2-native-E3-r30p60-fgnet | 58 % | 49.89 | 50.00 | -0.11 | 8.75 / 58.12 | {'On-time Present': 3539} | UNUSABLE (coverage)
+2026-11-25T03-21-15Z/02-S2P2-E3-r30p60-fgnet | 100 % | 6.78 | 0.00 | +6.78 | 9.02 / 33.21 | {'On-time Present': 3483} | NOT validated
+2026-11-25T03-21-15Z/03-S2P2-E3-r30p60-fgnet-async | 100 % | 1.44 | 0.00 | +1.44 | 16.60 / 25.02 | {'On-time Present': 3482} | NOT validated
+2026-11-25T03-21-15Z/04-S2P2-E3-r30p60-fgnet-async2 | 100 % | 0.23 | 0.00 | +0.23 | 16.60 / 24.89 | {'On-time Present': 3482} | validated
+2026-11-25T03-26-49Z/01-S2P2-E3-r30p60-fgnet | 100 % | 6.46 | 0.00 | +6.46 | 8.83 / 33.20 | {'On-time Present': 3484} | NOT validated
+2026-11-25T03-26-49Z/02-S2P2-E3-r30p60-fgnet-async | 100 % | 1.06 | 0.00 | +1.06 | 16.60 / 25.00 | {'On-time Present': 3484} | NOT validated
+2026-11-25T03-26-49Z/03-S2P2-E3-r30p60-fgnet-async2 | 100 % | 0.34 | 0.00 | +0.34 | 16.60 / 24.91 | {'On-time Present': 3482} | validated
+2026-11-25T03-26-49Z/04-S2P2-native-E3-r30p60-fgnet | 54 % | 49.89 | 50.00 | -0.11 | 8.78 / 58.20 | {'On-time Present': 3541} | UNUSABLE (coverage)
+2026-11-25T03-32-30Z/01-S2P2-E3-r30p60-fgnet-async | 100 % | 1.01 | 0.00 | +1.01 | 16.60 / 25.00 | {'On-time Present': 3482} | NOT validated
+2026-11-25T03-32-30Z/02-S2P2-E3-r30p60-fgnet-async2 | 100 % | 0.20 | 0.00 | +0.20 | 16.60 / 24.90 | {'On-time Present': 3481} | validated
+2026-11-25T03-32-30Z/03-S2P2-native-E3-r30p60-fgnet | 54 % | 49.99 | 50.00 | -0.01 | 8.92 / 58.26 | {'On-time Present': 3538} | UNUSABLE (coverage)
+2026-11-25T03-32-30Z/04-S2P2-E3-r30p60-fgnet | 100 % | 6.51 | 0.03 | +6.49 | 8.84 / 33.20 | {'On-time Present': 3486} | NOT validated

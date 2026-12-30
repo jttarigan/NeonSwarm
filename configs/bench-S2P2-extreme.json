@@ -1,0 +1,16 @@
+{
+  "testId": "S2P2-extreme",
+  "seed": 12345,
+  "warmupSeconds": 5,
+  "durationSeconds": 60,
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "renderRateHz": 60,
+  "presentRateHz": 60,
+  "frameGenMode": "NONE",
+  "autopilotMode": "WAYPOINTS",
+  "playerInvulnerable": 1,
+  "enemyPreset": "S2",
+  "particlePreset": "P2",
+  "motionPreset": "EXTREME"
+}

@@ -1,0 +1,24 @@
+platform	run	reason
+android	2026-09-15T05-41-59Z	background contamination: a backup by another app ran through the session
+android	2026-09-15T05-44-32Z	background contamination: a backup by another app ran through the session
+android	2026-09-15T05-47-04Z	background contamination: a backup by another app ran through the session
+android	2026-09-15T05-51-14Z	background contamination: a backup by another app ran through the session
+android	2026-09-15T05-53-47Z	background contamination: a backup by another app ran through the session
+android	2026-09-15T05-56-19Z	background contamination: a backup by another app ran through the session
+android	2026-09-19T04-47-25Z	background contamination: another app was woken 24 s into the launch
+android	2026-09-19T04-53-35Z	unattributed whole-device power step during the control job
+android	2026-09-19T04-59-47Z	transient whole-device power burst in the frame-generation job
+android	2026-10-04T14-41-47Z	validation build (the validation layer costs CPU time): correctness only
+android	2026-10-04T14-45-29Z	validation build (the validation layer costs CPU time): correctness only
+android	2026-10-04T16-14-46Z	validation build (the validation layer costs CPU time): correctness only
+android	2026-10-04T17-15-11Z	brightness 0.0039 instead of the protocol value 0.227
+android	2026-10-04T17-18-41Z	brightness 0.0039 instead of 0.227, and a sync by another app overlapped
+android	2026-10-04T18-09-07Z	validation build (the validation layer costs CPU time): correctness only
+android	2026-10-04T18-10-16Z	validation build (the validation layer costs CPU time): correctness only
+android	2026-12-03T02-27-59Z	untimed trial, not data
+android	2026-12-03T02-36-24Z	untimed trial, not data
+android	2026-12-03T02-44-53Z	untimed trial, not data
+ios	2026-12-01T06-15-32	gate trial, not a measurement
+ios	2026-12-01T06-25-47	frame generation unavailable: the suite named the Android configurations
+ios	2026-12-01T06-32-41	frame generation unavailable: the suite named the Android configurations
+ios	2026-12-01T09-57-47	start gate: thermal state 1
